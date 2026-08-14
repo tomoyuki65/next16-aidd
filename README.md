@@ -11,15 +11,12 @@ Next.js v16 × AI駆動開発 × SDD（Storybook Driven Development）× TDD
 
 - node: v24.15.0
   - ※ .npmrc と package.json の engines でバージョン固定
-- corepack: 0.34.7
-  - パッケージマネージャー管理ツール
-- pnpm: 10.33.2
+- pnpm: 11.21.0
   - パッケージマネージャー
-  - corepack でバージョン固定（ package.json の packageManager ）
-  - .npmrc と package.json の engines でもバージョン固定
+  - .npmrc と package.json の engines、packageManager でバージョン固定
 - next: 16.2.4
   - TypeScript、Tailwind CSS、Biome（format・lintツール）
-- lefthook: 2.1.6
+- lefthook: 2.1.10
   - Gitフック管理ツール（フォーマット修正、lintなどの自動化）
 - storybook: 10.3.6
   - UIカタログ
@@ -63,21 +60,13 @@ volta install node@24.15.0
   
 ---
 
-### 2. corepackのインストールと有効化
+### 2. pnpmのインストール
 
-本プロジェクトではパッケージマネージャー管理ツール「corepack」を利用しています。  
-voltaにインストールするには、以下のコマンドを実行して下さい。  
+本プロジェクトではパッケージ管理に「pnpm」を利用しています。  
+Homebrewでインストールするには以下のコマンドを実行して下さい。  
   
 ```
-volta install corepack
-```
-  
-<br/>
-  
-次に以下のコマンドを実行し、corepackの有効化をします。  
-  
-```
-corepack enable
+brew install pnpm
 ```
   
 ---
