@@ -10,10 +10,11 @@ Next.js v16 × AI駆動開発 × SDD（Storybook Driven Development）× TDD
 ### 実行環境
 
 - node: v24.15.0
-  - ※ .npmrc と package.json の engines でバージョン固定
+  - ※ mise と .npmrc と package.json の engines でバージョン固定
 - pnpm: 11.21.0
   - パッケージマネージャー
   - .npmrc と package.json の engines、packageManager でバージョン固定
+  - miseではpackageManagerをチェックするように設定
 - next: 16.2.4
   - TypeScript、Tailwind CSS、Biome（format・lintツール）
 - lefthook: 2.1.10
@@ -39,40 +40,29 @@ Next.js v16 × AI駆動開発 × SDD（Storybook Driven Development）× TDD
 
 ## ローカル開発環境の構築方法
 
-### 1. nodeのインストール
+### 1. nodeとpnpmのインストール
 
 nodeのインストールが必要な場合は、バージョン管理ライブラリを利用するのがおすすめです。  
-ライブラリ「`volta`」を利用する場合は、以下のコマンドでインストール可能です。  
+ライブラリ「`mise`」を利用する場合は、以下のコマンドでインストール可能です。  
   
 ```
-curl https://get.volta.sh | bash
+curl -fsSL https://mise.run | sh
+echo 'eval "$(~/.local/bin/mise activate zsh)"' >> ~/.zshrc
+source ~/.zshrc
 ```
-  
-> ※voltaのバージョンアップしたい場合は、コマンド再実行で可能です。
   
 <br/>
   
-次に以下のコマンドを実行し、nodeをインストールできます。
+次に以下のコマンドを実行し、miseで対象バージョンのnodeとpnpmをインストールできます。
   
 ```
-volta install node@24.15.0
-```
-  
----
-
-### 2. pnpmのインストール
-
-本プロジェクトではパッケージ管理に「pnpm」を利用しています。  
-Homebrewでインストールするには以下のコマンドを実行して下さい。  
-  
-```
-brew install pnpm
+mise install
 ```
   
 ---
   
-### 3. pnpmと依存関係のインストール
-
+### 2. pnpmと依存関係のインストール
+  
 次に以下のコマンドを実行し、パッケージマネージャー「pnpm」と依存関係のインストーをして下さい。
 
 ```
@@ -162,5 +152,4 @@ Codexアプリを利用し、主に以下の手順で開発：
   
 ## 参考記事  
   
-[・Next.js v16でAI駆動開発を実践！モダンフロントエンド開発におけるSDD・TDD・Codex・ハーネスエンジニアリング](https://tomoyuki65.com/nextjs-v16-ai-driven-frontend-development)  
-  
+[・Next.js v16でAI駆動開発を実践！モダンフロントエンド開発におけるSDD・TDD・Codex・ハーネスエンジニアリング](https://tomoyuki65.com/nextjs-v16-ai-driven-frontend-development)
